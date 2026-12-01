@@ -1,423 +1,273 @@
+const currentOperand = document.getElementById("current-operand");
+const previousOperand = document.getElementById("previous-operand");
 
-// ==================================
-// 1. SELECT HTML ELEMENTS
-// ==================================
+const numberButtons = document.querySelectorAll("[data-number]");
+const operationButtons = document.querySelectorAll("[data-operation]");
+const actionButtons = document.querySelectorAll("[data-action]");
 
-const filterButtons = document.querySelectorAll(".filter-btn");
-const galleryItems = document.querySelectorAll(".gallery-item");
+let currentValue = "0";
+let previousValue = "";
+let operation = null;
+let resetScreen = false;
 
-// ==================================
-// 2. IMAGE CATEGORY FILTERING
-// ==================================
 
-filterButtons.forEach(button => {
-
-    button.addEventListener("click", () => {
-
-        // Remove active class from all buttons
-        filterButtons.forEach(btn => {
-            btn.classList.remove("active");
-        });
-
-        // Activate clicked button
-        button.classList.add("active");
-
-        const selectedCategory = button.dataset.filter;
-
-        // Show matching images
-        galleryItems.forEach(item => {
-
-            const imageCategory = item.dataset.category;
-
-            if (
-                selectedCategory === "all" ||
-                selectedCategory === imageCategory
-            ) {
-                item.style.display = "block";
-            } else {
-                item.style.display = "none";
-            }
-
-        });
-
-    });
-
-});
-
-// ==================================
-// 3. CREATE IMAGE LIGHTBOX
-// ==================================
-
-const lightbox = document.createElement("div");
-
-lightbox.className = "lightbox";
-
-lightbox.innerHTML = `
-    <button class="close-lightbox" aria-label="Close">&times;</button>
-
-    <button class="prev-image" aria-label="Previous image">&#10094;</button>
-
-    <div class="lightbox-content">
-        <img src="" alt="Expanded gallery image">
-        <h3></h3>
-        <p></p>
-    </div>
-
-    <button class="next-image" aria-label="Next image">&#10095;</button>
-`;
-
-document.body.appendChild(lightbox);
-
-// ==================================
-// 4. SELECT LIGHTBOX ELEMENTS
-// ==================================
-
-const lightboxImage = lightbox.querySelector("img");
-const lightboxTitle = lightbox.querySelector("h3");
-const lightboxDescription = lightbox.querySelector("p");
-
-const closeButton = lightbox.querySelector(".close-lightbox");
-const nextButton = lightbox.querySelector(".next-image");
-const prevButton = lightbox.querySelector(".prev-image");
-
-let currentImageIndex = 0;
-let visibleImages = [];
-
-// ==================================
-// 5. GET VISIBLE IMAGES
-// ==================================
-
-function updateVisibleImages() {
-
-    visibleImages = Array.from(galleryItems).filter(item => {
-        return item.style.display !== "none";
-    });
-
+// Update calculator display
+function updateDisplay() {
+    currentOperand.textContent = currentValue;
+    previousOperand.textContent = previousValue;
 }
 
-// ==================================
-// 6. OPEN LIGHTBOX
-// ==================================
 
-function openLightbox(index) {
-
-    updateVisibleImages();
-
-    currentImageIndex = index;
-
-    showImage();
-
-    lightbox.classList.add("active");
-
-    document.body.style.overflow = "hidden";
-
-}
-
-// ==================================
-// 7. DISPLAY SELECTED IMAGE
-// ==================================
-
-function showImage() {
-
-    const selectedItem = visibleImages[currentImageIndex];
-
-    const image = selectedItem.querySelector("img");
-
-    const title = selectedItem.querySelector("h3");
-
-    const category = selectedItem.querySelector("p");
-
-    lightboxImage.src = image.src;
-
-    lightboxImage.alt = image.alt;
-
-    lightboxTitle.textContent = title.textContent;
-
-    lightboxDescription.textContent = category.textContent;
-
-}
-
-// ==================================
-// 8. IMAGE CLICK EVENTS
-// ==================================
-
-galleryItems.forEach(item => {
-
-    item.addEventListener("click", () => {
-
-        updateVisibleImages();
-
-        const index = visibleImages.indexOf(item);
-
-        openLightbox(index);
-
-    });
-
-});
-
-// ==================================
-// 9. NEXT IMAGE
-// ==================================
-
-nextButton.addEventListener("click", () => {
-
-    currentImageIndex++;
-
-    if (currentImageIndex >= visibleImages.length) {
-        currentImageIndex = 0;
+// Add numbers
+function appendNumber(number) {
+    if (currentValue === "Error") {
+        currentValue = "0";
     }
 
-    showImage();
-
-});
-
-// ==================================
-// 10. PREVIOUS IMAGE
-// ==================================
-
-prevButton.addEventListener("click", () => {
-
-    currentImageIndex--;
-
-    if (currentImageIndex < 0) {
-        currentImageIndex = visibleImages.length - 1;
-    }
-
-    showImage();
-
-});
-
-// ==================================
-// 11. CLOSE LIGHTBOX
-// ==================================
-
-function closeLightbox() {
-
-    lightbox.classList.remove("active");
-
-    document.body.style.overflow = "";
-
-}
-
-closeButton.addEventListener("click", closeLightbox);
-
-// Close when clicking outside the image
-lightbox.addEventListener("click", event => {
-
-    if (event.target === lightbox) {
-        closeLightbox();
-    }
-
-});
-
-// ==================================
-// 12. KEYBOARD CONTROLS
-// ==================================
-
-document.addEventListener("keydown", event => {
-
-    if (!lightbox.classList.contains("active")) {
+    if (resetScreen) {
+        currentValue = number;
+        resetScreen = false;
+        updateDisplay();
         return;
     }
 
-    if (event.key === "Escape") {
-        closeLightbox();
+    if (currentValue === "0") {
+        currentValue = number;
+    } else {
+        currentValue += number;
     }
 
-    if (event.key === "ArrowRight") {
-        nextButton.click();
-    }
-
-    if (event.key === "ArrowLeft") {
-        prevButton.click();
-    }
-
-});
-
-// ==================================
-// IMAGE COUNTER
-// ==================================
-
-const imageCount = document.getElementById("imageCount");
-
-function updateImageCount() {
-
-    const visibleCount = Array.from(galleryItems).filter(item => {
-        return item.style.display !== "none";
-    }).length;
-
-    imageCount.textContent = visibleCount;
-
+    updateDisplay();
 }
 
-// Update count when a category is selected
-filterButtons.forEach(button => {
-    button.addEventListener("click", updateImageCount);
-});
 
-// Initial count
-updateImageCount();
-
-
-/* FRAME LOADING SCREEN */
-
-window.addEventListener("load", function () {
-
-    const loader = document.getElementById("loader");
-
-    if (loader) {
-        setTimeout(function () {
-            loader.classList.add("hide");
-        }, 1900);
+// Add decimal point
+function appendDecimal() {
+    if (resetScreen || currentValue === "Error") {
+        currentValue = "0";
+        resetScreen = false;
     }
 
-});
+    if (!currentValue.includes(".")) {
+        currentValue += ".";
+    }
 
-/* SCROLL REVEAL ANIMATION */
+    updateDisplay();
+}
 
-const revealElements = document.querySelectorAll(
-    ".gallery-item, .about, .section-title"
-);
 
-revealElements.forEach(element => {
-    element.classList.add("reveal");
-});
+// Select operation
+function chooseOperation(selectedOperation) {
+    if (currentValue === "Error") return;
 
-const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("active");
-            revealObserver.unobserve(entry.target);
+    if (operation !== null && !resetScreen) {
+        calculate();
+    }
+
+    previousValue = currentValue;
+    operation = selectedOperation;
+    resetScreen = true;
+
+    updateDisplay();
+}
+
+
+// Perform calculation
+function calculate() {
+    if (operation === null || previousValue === "") return;
+
+    const firstNumber = parseFloat(previousValue);
+    const secondNumber = parseFloat(currentValue);
+
+    let result;
+
+    switch (operation) {
+        case "+":
+            result = firstNumber + secondNumber;
+            break;
+
+        case "-":
+            result = firstNumber - secondNumber;
+            break;
+
+        case "×":
+            result = firstNumber * secondNumber;
+            break;
+
+        case "÷":
+            if (secondNumber === 0) {
+                currentValue = "Error";
+                previousValue = "";
+                operation = null;
+                resetScreen = true;
+                updateDisplay();
+                return;
+            }
+
+            result = firstNumber / secondNumber;
+            break;
+    }
+
+    currentValue = String(Number(result.toPrecision(12)));
+
+    previousValue = "";
+    operation = null;
+    resetScreen = true;
+
+    updateDisplay();
+}
+
+
+// Clear calculator
+function clearCalculator() {
+    currentValue = "0";
+    previousValue = "";
+    operation = null;
+    resetScreen = false;
+
+    updateDisplay();
+}
+
+
+// Delete last digit
+function deleteNumber() {
+    if (currentValue === "Error" || resetScreen) {
+        currentValue = "0";
+        resetScreen = false;
+    } else {
+        currentValue = currentValue.slice(0, -1);
+
+        if (currentValue === "" || currentValue === "-") {
+            currentValue = "0";
         }
-    });
-}, {
-    threshold: 0.15
-});
-
-revealElements.forEach(element => {
-    revealObserver.observe(element);
-});
-
-/* CUSTOM CURSOR */
-
-const customCursor = document.querySelector(".custom-cursor");
-
-document.addEventListener("mousemove", (e) => {
-    customCursor.style.left = e.clientX + "px";
-    customCursor.style.top = e.clientY + "px";
-});
-
-// Enlarge cursor when hovering over clickable elements
-
-const hoverElements = document.querySelectorAll(
-    "a, button, .gallery-item"
-);
-
-hoverElements.forEach((element) => {
-    element.addEventListener("mouseenter", () => {
-        customCursor.classList.add("hover");
-    });
-
-    element.addEventListener("mouseleave", () => {
-        customCursor.classList.remove("hover");
-    });
-});
-
-/* SCROLL PROGRESS BAR */
-
-const scrollProgress = document.querySelector(".scroll-progress");
-
-window.addEventListener("scroll", () => {
-
-    const scrollTop = window.scrollY;
-
-    const documentHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-
-    const scrollPercentage =
-        (scrollTop / documentHeight) * 100;
-
-    scrollProgress.style.width = scrollPercentage + "%";
-
-});
-
-/* BACK TO TOP BUTTON */
-
-const backToTop = document.querySelector(".back-to-top");
-
-// Show button when scrolling down
-
-window.addEventListener("scroll", () => {
-    if (window.scrollY > 400) {
-        backToTop.classList.add("show");
-    } else {
-        backToTop.classList.remove("show");
     }
-});
 
-// Scroll smoothly to the top when clicked
-
-backToTop.addEventListener("click", () => {
-    window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-    });
-});
-
-/* DARK / LIGHT MODE TOGGLE */
-
-const themeToggle = document.querySelector(".theme-toggle");
-
-// Load saved theme
-const savedTheme = localStorage.getItem("frame-theme");
-
-if (savedTheme === "light") {
-    document.body.classList.add("light-theme");
-    themeToggle.textContent = "☾";
-} else {
-    themeToggle.textContent = "☀";
+    updateDisplay();
 }
 
-// Switch theme when clicked
-themeToggle.addEventListener("click", () => {
 
-    document.body.classList.toggle("light-theme");
+// Calculate percentage
+function calculatePercentage() {
+    if (currentValue === "Error") return;
 
-    if (document.body.classList.contains("light-theme")) {
-        localStorage.setItem("frame-theme", "light");
-        themeToggle.textContent = "☾";
-    } else {
-        localStorage.setItem("frame-theme", "dark");
-        themeToggle.textContent = "☀";
+    currentValue = String(parseFloat(currentValue) / 100);
+    resetScreen = true;
+
+    updateDisplay();
+}
+
+
+// Number button events
+numberButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        appendNumber(button.dataset.number);
+    });
+});
+
+
+// Operation button events
+operationButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        chooseOperation(button.dataset.operation);
+    });
+});
+
+
+// Special button events
+actionButtons.forEach(button => {
+    button.addEventListener("click", () => {
+
+        const action = button.dataset.action;
+
+        if (action === "clear") {
+            clearCalculator();
+        }
+
+        if (action === "delete") {
+            deleteNumber();
+        }
+
+        if (action === "decimal") {
+            appendDecimal();
+        }
+
+        if (action === "calculate") {
+            calculate();
+        }
+
+        if (action === "percentage") {
+            calculatePercentage();
+        }
+
+    });
+});
+
+
+// Initial display
+updateDisplay();
+// Keyboard Support
+document.addEventListener("keydown", function (event) {
+
+    // Number keys
+    if (event.key >= "0" && event.key <= "9") {
+        appendNumber(event.key);
+    }
+
+    // Decimal point
+    else if (event.key === ".") {
+        appendDecimal();
+    }
+
+    // Operators
+    else if (event.key === "+") {
+        chooseOperation("+");
+    }
+
+    else if (event.key === "-") {
+        chooseOperation("-");
+    }
+
+    else if (event.key === "*") {
+        chooseOperation("×");
+    }
+
+    else if (event.key === "/") {
+        event.preventDefault();
+        chooseOperation("÷");
+    }
+
+    // Calculate result
+    else if (event.key === "Enter" || event.key === "=") {
+        event.preventDefault();
+        calculate();
+    }
+
+    // Delete last digit
+    else if (event.key === "Backspace") {
+        deleteNumber();
+    }
+
+    // Clear calculator
+    else if (event.key === "Escape") {
+        clearCalculator();
+    }
+
+    // Percentage
+    else if (event.key === "%") {
+        calculatePercentage();
     }
 
 });
 
-/* MOBILE HAMBURGER MENU */
+// Theme Toggle
+const themeToggle = document.getElementById("theme-toggle");
 
-const menuToggle = document.querySelector(".menu-toggle");
-const navLinks = document.querySelector(".nav-links");
+themeToggle.addEventListener("click", function () {
+    document.body.classList.toggle("dark-mode");
 
-menuToggle.addEventListener("click", () => {
-
-    navLinks.classList.toggle("active");
-
-    menuToggle.classList.toggle("active");
-
-    const isOpen = navLinks.classList.contains("active");
-
-    menuToggle.setAttribute("aria-expanded", isOpen);
-
-});
-
-// Close menu after clicking a navigation link
-
-navLinks.querySelectorAll("a").forEach((link) => {
-
-    link.addEventListener("click", () => {
-        navLinks.classList.remove("active");
-        menuToggle.classList.remove("active");
-        menuToggle.setAttribute("aria-expanded", "false");
-    });
-
+    if (document.body.classList.contains("dark-mode")) {
+        themeToggle.textContent = "☀️ Light Mode";
+    } else {
+        themeToggle.textContent = "🌙 Dark Mode";
+    }
 });
