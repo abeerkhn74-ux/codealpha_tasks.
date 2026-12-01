@@ -1,0 +1,663 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="FRAME is a creative photography gallery featuring nature, travel, technology, animals and flowers.">
+
+    <title>FRAME — Creative Photography Gallery</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="custom-cursor"></div>
+
+    <!-- SCROLL PROGRESS BAR -->
+<div class="scroll-progress"></div>
+
+<!-- BACK TO TOP BUTTON -->
+<button class="back-to-top" aria-label="Back to top">
+    ↑
+</button>
+
+<!-- THEME TOGGLE -->
+<button class="theme-toggle" aria-label="Switch theme">
+    ☀
+</button>
+
+    <!-- PREMIUM LOADING SCREEN -->
+<div class="loader" id="loader">
+
+    <div class="loader-content">
+
+        <h1>FRAME<span>.</span></h1>
+
+        <div class="loader-line">
+            <div class="loader-progress"></div>
+        </div>
+
+        <p>CURATING VISUAL EXPERIENCES</p>
+
+    </div>
+
+</div>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+
+    <a href="#home" class="logo">
+        FRAME<span>.</span>
+    </a>
+
+    <!-- HAMBURGER BUTTON -->
+    <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- NAVIGATION LINKS -->
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <a href="#gallery" class="nav-button">
+        Explore Gallery ↗
+    </a>
+
+</nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero" id="home">
+
+        <div class="hero-content">
+
+            <p class="subtitle">
+                THE ART OF VISUAL STORYTELLING
+            </p>
+
+            <h1>
+                Every Picture<br>
+                Tells a <span>Story.</span>
+            </h1>
+
+            <p class="hero-description">
+                Discover extraordinary moments captured
+                through the lens of creativity.
+            </p>
+
+            <a href="#gallery" class="explore-button">
+                Discover Collection ↓
+            </a>
+
+        </div>
+
+        <div class="hero-label">
+            EST. 2026 — CREATIVE PHOTOGRAPHY
+        </div>
+
+    </header>
+
+    <!-- GALLERY SECTION -->
+    <main id="gallery" class="gallery-section">
+
+        <div class="section-heading">
+
+            <div>
+                <p class="subtitle">
+                    CURATED VISUAL EXPERIENCES
+                </p>
+
+                <h2>
+                    Selected <span>Works.</span>
+                </h2>
+            </div>
+
+            <p class="gallery-description">
+                Explore a collection of beautiful moments,
+                creative ideas and extraordinary discoveries.
+            </p>
+
+        </div>
+
+        <!-- CATEGORY FILTERS -->
+        <div class="filter-buttons">
+
+            <button class="filter-btn active" data-filter="all">
+                All Photos
+            </button>
+
+            <button class="filter-btn" data-filter="nature">
+                Nature
+            </button>
+
+            <button class="filter-btn" data-filter="travel">
+                Travel
+            </button>
+
+            <button class="filter-btn" data-filter="technology">
+                Programming & Tech
+            </button>
+
+            <button class="filter-btn" data-filter="animals">
+                Cute Animals
+            </button>
+
+            <button class="filter-btn" data-filter="flowers">
+                Flowers
+            </button>
+
+        </div>
+
+        <!-- IMAGE COUNT -->
+        <p class="image-count">
+            Showing <span id="imageCount">50</span> photographs
+        </p>
+
+        <!-- IMAGE GALLERY -->
+        <div class="gallery-grid">
+
+            <!-- =====================
+                 NATURE (10 IMAGES)
+            ====================== -->
+
+            <div class="gallery-item" data-category="nature">
+                <img src="images/nature-01.jpg" alt="Mountain landscape" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Mountain Escape</h3>
+                    <p>Nature / 01</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="nature">
+                <img src="images/nature-02.jpg" alt="Green forest" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Into the Wild</h3>
+                    <p>Nature / 02</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="nature">
+                <img src="images/nature-03.jpg" alt="Waterfall" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Waterfall Dreams</h3>
+                    <p>Nature / 03</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="nature">
+                <img src="images/nature-04.jpg" alt="Snowy mountain peaks" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Frozen Peaks</h3>
+                    <p>Nature / 04</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="nature">
+                <img src="images/nature-05.jpg" alt="Beautiful landscape" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Golden Horizons</h3>
+                    <p>Nature / 05</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="nature">
+                <img src="images/nature-06.jpg" alt="Wildlife in nature" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Wild Beauty</h3>
+                    <p>Nature / 06</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="nature">
+                <img src="images/nature-07.jpg" alt="Scenic landscape" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Open Horizons</h3>
+                    <p>Nature / 07</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="nature">
+                <img src="images/nature-08.jpg" alt="Forest trees" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Forest Dreams</h3>
+                    <p>Nature / 08</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="nature">
+                <img src="images/nature-09.jpg" alt="Green hills" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Green Paradise</h3>
+                    <p>Nature / 09</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="nature">
+                <img src="images/nature-10.jpg" alt="Sunrise over nature" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Morning Light</h3>
+                    <p>Nature / 10</p>
+                </div>
+            </div>
+
+            <!-- =====================
+                 TRAVEL (10 IMAGES)
+            ====================== -->
+
+            <div class="gallery-item" data-category="travel">
+                <img src="images/travel-01.jpg" alt="Tropical beach" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Ocean Dreams</h3>
+                    <p>Travel / 01</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="travel">
+                <img src="images/travel-02.jpg" alt="Italian coastal town" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Coastal Escape</h3>
+                    <p>Travel / 02</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="travel">
+                <img src="images/travel-03.jpg" alt="City at night" loading="lazy">
+                <div class="image-overlay">
+                    <h3>City Lights</h3>
+                    <p>Travel / 03</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="travel">
+                <img src="images/travel-04.jpg" alt="Beautiful lake" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Lake Serenity</h3>
+                    <p>Travel / 04</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="travel">
+                <img src="images/travel-05.jpg" alt="Mountain destination" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Hidden Paradise</h3>
+                    <p>Travel / 05</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="travel">
+                <img src="images/travel-06.jpg" alt="Mediterranean destination" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Summer Escape</h3>
+                    <p>Travel / 06</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="travel">
+                <img src="images/travel-07.jpg" alt="Mountain travel destination" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Adventure Calls</h3>
+                    <p>Travel / 07</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="travel">
+                <img src="images/travel-08.jpg" alt="Paris travel destination" loading="lazy">
+                <div class="image-overlay">
+                    <h3>European Journey</h3>
+                    <p>Travel / 08</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="travel">
+                <img src="images/travel-09.jpg" alt="Travel scenery" loading="lazy">
+                <div class="image-overlay">
+                    <h3>World Explorer</h3>
+                    <p>Travel / 09</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="travel">
+                <img src="images/travel-10.jpg" alt="Mountain road trip" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Road to Wonder</h3>
+                    <p>Travel / 10</p>
+                </div>
+            </div>
+
+            <!-- =====================
+                 PROGRAMMING & TECH (10)
+            ====================== -->
+
+            <div class="gallery-item" data-category="technology">
+                <img src="images/tech-01.jpg" alt="Programming workspace" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Code & Create</h3>
+                    <p>Technology / 01</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="technology">
+                <img src="images/tech-02.jpg" alt="Technology teamwork" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Digital Minds</h3>
+                    <p>Technology / 02</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="technology">
+                <img src="images/tech-03.jpg" alt="Computer circuit board" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Future Technology</h3>
+                    <p>Technology / 03</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="technology">
+                <img src="images/tech-04.jpg" alt="Laptop and digital work" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Digital Workspace</h3>
+                    <p>Technology / 04</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="technology">
+                <img src="images/tech-05.jpg" alt="Computer programming code" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Lines of Code</h3>
+                    <p>Technology / 05</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="technology">
+                <img src="images/tech-06.jpg" alt="Programming on computer" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Developer Life</h3>
+                    <p>Technology / 06</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="technology">
+                <img src="images/tech-07.jpg" alt="Laptop coding screen" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Creative Coding</h3>
+                    <p>Technology / 07</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="technology">
+                <img src="images/tech-08.jpg" alt="Modern laptop" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Modern Computing</h3>
+                    <p>Technology / 08</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="technology">
+                <img src="images/tech-09.jpg" alt="Digital collaboration" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Team Innovation</h3>
+                    <p>Technology / 09</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="technology">
+                <img src="images/tech-10.jpg" alt="Computer desk setup" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Tech Studio</h3>
+                    <p>Technology / 10</p>
+                </div>
+            </div>
+
+            <!-- =====================
+                 CUTE ANIMALS (10)
+            ====================== -->
+
+            <div class="gallery-item" data-category="animals">
+                <img src="images/animal-01.jpg" alt="Golden retriever dog" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Golden Happiness</h3>
+                    <p>Animals / 01</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="animals">
+                <img src="images/animal-02.jpg" alt="Cute cat" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Little Whiskers</h3>
+                    <p>Animals / 02</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="animals">
+                <img src="images/animal-03.jpg" alt="Cute hamster" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Little Explorer</h3>
+                    <p>Animals / 03</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="animals">
+                <img src="images/animal-04.jpg" alt="Colorful bird" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Feathered Friends</h3>
+                    <p>Animals / 04</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="animals">
+                <img src="images/animal-05.jpg" alt="Funny cat" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Curious Kitty</h3>
+                    <p>Animals / 05</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="animals">
+                <img src="images/animal-06.jpg" alt="Happy puppy" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Happy Paws</h3>
+                    <p>Animals / 06</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="animals">
+                <img src="images/animal-07.jpg" alt="Cute rabbit" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Fluffy Friend</h3>
+                    <p>Animals / 07</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="animals">
+                <img src="images/animal-08.jpg" alt="Adorable kitten" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Sweet Kitten</h3>
+                    <p>Animals / 08</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="animals">
+                <img src="images/animal-09.jpg" alt="Two playful dogs" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Best Friends</h3>
+                    <p>Animals / 09</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="animals">
+                <img src="images/animal-10.jpg" alt="Cute dog portrait" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Little Sunshine</h3>
+                    <p>Animals / 10</p>
+                </div>
+            </div>
+
+            <!-- =====================
+                 FLOWERS (10 IMAGES)
+            ====================== -->
+
+            <div class="gallery-item" data-category="flowers">
+                <img src="images/flower-01.jpg" alt="Beautiful flower arrangement" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Floral Beauty</h3>
+                    <p>Flowers / 01</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="flowers">
+                <img src="images/flower-02.jpg" alt="Green plants" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Green Serenity</h3>
+                    <p>Flowers / 02</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="flowers">
+                <img src="images/flower-03.jpg" alt="Flower arrangement" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Petal Poetry</h3>
+                    <p>Flowers / 03</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="flowers">
+                <img src="images/flower-04.jpg" alt="Pink flowers" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Spring Blooms</h3>
+                    <p>Flowers / 04</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="flowers">
+                <img src="images/flower-05.jpg" alt="Flower photography" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Nature's Colors</h3>
+                    <p>Flowers / 05</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="flowers">
+                <img src="images/flower-06.jpg" alt="Floral photography" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Floral Moments</h3>
+                    <p>Flowers / 06</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="flowers">
+                <img src="images/flower-07.jpg" alt="Colorful flowers" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Colorful Dreams</h3>
+                    <p>Flowers / 07</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="flowers">
+                <img src="images/flower-08.jpg" alt="Flower closeup" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Soft Petals</h3>
+                    <p>Flowers / 08</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="flowers">
+                <img src="images/flower-09.jpg" alt="Beautiful botanical plants" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Botanical World</h3>
+                    <p>Flowers / 09</p>
+                </div>
+            </div>
+
+            <div class="gallery-item" data-category="flowers">
+                <img src="images/flower-10.jpg" alt="Flower garden" loading="lazy">
+                <div class="image-overlay">
+                    <h3>Garden Dreams</h3>
+                    <p>Flowers / 10</p>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+
+        <p class="subtitle">BEHIND THE LENS</p>
+
+        <h2>
+            Photography is the art of making moments
+            <span>last forever.</span>
+        </h2>
+
+    </section>
+
+    <!-- CONTACT SECTION -->
+<section class="contact-section" id="contact">
+
+    <p class="subtitle">LET'S CONNECT</p>
+
+    <h2>
+        Have a story to <span>share?</span>
+    </h2>
+
+    <p class="contact-description">
+        We'd love to hear from you.
+        Get in touch and let's connect through creativity.
+    </p>
+
+    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=abeerkhn74@gmail.com"
+   class="contact-button"
+   target="_blank">
+    Get in Touch ↗
+</a>
+
+</section>
+
+
+    <div class="footer-content">
+
+        <div class="footer-brand">
+            <a href="#home" class="logo">
+                FRAME<span>.</span>
+            </a>
+
+            <p>
+                Capturing moments, preserving stories.
+                Explore the beauty of photography with FRAME.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <h3>Explore</h3>
+            <a href="#home">Home</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+  
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 FRAME Photography. All Rights Reserved.</p>
+        <a href="#home">Back to top ↑</a>
+    </div>
+
+</footer>
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
